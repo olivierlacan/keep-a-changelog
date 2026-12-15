@@ -232,3 +232,13 @@ ar:
   contribute_body: "هل تريد رؤية الإصدار %{version} باللغة %{language}؟ يشرح لك %{guide} كيفية إضافة ترجمة، ويعرض %{coverage} ما هو قيد التنفيذ بالفعل."
   guide_label: "دليل المساهمة"
   coverage_label: "تغطية الترجمة"
+
+tr-TR:
+  title: "Keep a Changelog %{version} henüz %{language} olarak mevcut değil"
+  lede: "Bu arada şunları yapabilirsiniz."
+  read_english: "%{version} sürümünü İngilizce okuyun"
+  read_latest: "En son %{language} çeviriyi okuyun (%{latest})"
+  contribute_title: "%{language} çeviriye katkıda bulunun"
+  contribute_body: "%{version} sürümünü %{language} olarak görmek ister misiniz? Bir çeviriyi nasıl ekleyeceğinizi %{guide} adım adım anlatır; şu anda süren çalışmaları ise %{coverage} sayfası gösterir."
+  guide_label: "katkı rehberi"
+  coverage_label: "çeviri kapsamı"
