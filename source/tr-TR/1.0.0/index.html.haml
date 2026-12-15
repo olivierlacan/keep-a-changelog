@@ -1,6 +1,6 @@
 ---
-title: Değişiklik kaydı tutun
-description: Arkadaşlarınızın, git mesajlarını değişiklik kayıtlarına yığmasını engelleyin.
+title: Değişiklik günlüğü tutun
+description: Arkadaşlarınızın git günlüklerini değişiklik günlüklerine yığmasına izin vermeyin.
 language: tr-TR
 version: 1.0.0
 ---
@@ -18,136 +18,137 @@ version: 1.0.0
 .answers
   %h3#what
     %a.anchor{ href: "#what", aria_hidden: "true" }
-    Nedir bu değişiklik kayıtları?
+    Nedir bu değişiklik günlüğü?
 
   %p
-    Değişiklik kayıtları bir proje için özel olarak hazırlanmış,
-    tarihsel sıralamayla sıralanmış, önemli değişikliklerin bir bütünüdür.
+    Değişiklik günlüğü, bir projenin her sürümündeki önemli değişikliklerin
+    özenle seçilip kronolojik olarak sıralandığı bir dosyadır.
 
   %h3#why
     %a.anchor{ href: "#why", aria_hidden: "true" }
-    Değişikliklerin kayıtlarını tutmanın anlamı ne?
+    Neden değişiklik günlüğü tutmalı?
 
   %p
-    Bir projenin kullanıcılarının ya da katılımcılarının, dağıtımlar
-    (ya da sürümler) arasındaki tam olarak hangi önemli değişikliklerin
-    olduğunu takip edebilmelerini sağlar.
+    Kullanıcıların ve katkıda bulunanların, projenin her yayını (ya da
+    sürümü) arasında tam olarak hangi önemli değişikliklerin yapıldığını
+    görmesini kolaylaştırmak için.
 
   %h3#who
     %a.anchor{ href: "#who", aria_hidden: "true" }
-    Kim değişiklik kayıtlarına ihtiyaç duyar ki?
+    Değişiklik günlüğüne kimin ihtiyacı var?
 
   %p
-    İnsanlar. İster tüketici olsun, ister geliştirici, kullanılan yazılımın
-    son kullanıcıları, o yazılımın içinde ne olduğunu önemseyen kişilerdir.
-    Yazılım değiştiğinde, insanlar neden ve nasıl olduğunu bilmek isterler.
+    İnsanların. İster tüketici ister geliştirici olsun, yazılımın son
+    kullanıcıları, yazılımın içinde ne olduğunu önemseyen insanlardır.
+    Yazılım değiştiğinde insanlar bunun neden ve nasıl olduğunu bilmek ister.
 
 .good-practices
   %h3#how
     %a.anchor{ href: "#how", aria_hidden: "true" }
-    Nasıl iyi değişiklik kayıtları tutarım?
+    Nasıl iyi bir değişiklik günlüğü tutarım?
 
   %h4#principles
     %a.anchor{ href: "#principles", aria_hidden: "true" }
-    Rehber prensipler
+    Yol gösterici ilkeler
 
   %ul
     %li
-      Değişiklik kayıtları <em>insanlar</em> içindir, makineler için değil.
+      Değişiklik günlükleri <em>insanlar</em> içindir, makineler için değil.
     %li
-      Her sürüm için bir girdi içermelidir.
+      Her sürüm için bir girdi olmalıdır.
     %li
-      Benzer değişiklikler gruplanmalıdır.
+      Aynı türdeki değişiklikler gruplanmalıdır.
     %li
-      Sürümler ve bölümlere bağlantı verilebilir olmalıdır.
+      Sürümlere ve bölümlere bağlantı verilebilmelidir.
     %li
-      En son sürüm ilk başta olmalıdır.
+      En son sürüm en başta yer alır.
     %li
-      Her sürümün dağıtım tarihi bulunmalıdır.
+      Her sürümün yayın tarihi belirtilir.
     %li
-      Geliştirirken #{link_to "anlamlı sürümlendirme (Semver)", data.links.semver} kullanıp kullanmadığınızı bildirin.
+      #{link_to "Anlamsal Sürümleme", data.links.semver} kurallarına uyup uymadığınızı belirtin.
 
   %a.anchor{ href: "#types", aria_hidden: "true" }
-  %h4#types Değişiklik tipleri
+  %h4#types Değişiklik türleri
 
   %ul
     %li
-      %code Eklendi
+      %code Added
       \: Yeni özellikler için.
     %li
-      %code Değişti
-      \: Var olan becerilerde yapılan değişiklikler için.
+      %code Changed
+      \: Var olan işlevlerdeki değişiklikler için.
     %li
-      %code Rafa kalktı
-      \: Gelecekte yok olacak beceriler için.
+      %code Deprecated
+      \: Yakında kaldırılacak özellikler için.
     %li
-      %code Kaldırıldı
-      \: Kaldırılan beceriler için.
+      %code Removed
+      \: Artık kaldırılmış özellikler için.
     %li
-      %code Düzeltildi
-      \: Ayıklanmış hatalar için.
+      %code Fixed
+      \: Tüm hata düzeltmeleri için.
     %li
-      %code Güvenlik
-      \: Bir güvenlik açığı söz konusuysa.
+      %code Security
+      \: Güvenlik açıkları söz konusu olduğunda.
 
 .effort
 
   %h3#effort
     %a.anchor{ href: "#effort", aria_hidden: "true" }
-    Gerekli çabayı nasıl en aza indirebilirim?
+    Değişiklik günlüğünü tutmak için gereken çabayı nasıl azaltabilirim?
 
   %p
-    Her zaman en üstte, değişiklikleri takip ettiğiniz bir <code>Yayımlanmadı</code>
-    bölümü olsun
+    Gelecek değişiklikleri izlemek için en üstte bir <code>Unreleased</code>
+    bölümü tutun.
 
   %p Bu, iki amaca hizmet eder:
 
   %ul
     %li
-      İnsanlar gelecek sürümlerde karşılarına ne gibi değişiklikler çıkacağını görebilirler
+      İnsanlar gelecek yayınlarda hangi değişiklikleri bekleyebileceklerini görebilir
     %li
-      Dağıtım zamanı geldiğinde <code>Yayımlanmadı</code> bölümünü
-      yeni dağıtım sürümü bölümü olarak kullanabilirsiniz.
+      Yayın zamanı geldiğinde <code>Unreleased</code> bölümündeki değişiklikleri
+      yeni bir sürüm bölümüne taşıyabilirsiniz.
 
 .bad-practices
   %h3#bad-practices
     %a.anchor{ href: "#bad-practices", aria_hidden: "true" }
-    Değişiklik kütükleri kötü olabilirler mi?
+    Değişiklik günlükleri kötü olabilir mi?
 
-  %p Evet. Buyrun size işe yaramayacak bir kaç örnek;
+  %p Evet. İşte yeterince yararlı olmadıkları birkaç durum.
 
   %h4#log-diffs
     %a.anchor{ href: "#log-diffs", aria_hidden: "true" }
-    Commit kayıtlarının farkları
+    Commit günlüğü farkları
 
   %p
-    Değişiklik kayıtları için commit kayıtlarının farklarını kullanmak
-    kötü bir fikirdir: genellikle çok gürültülü olurlar. Commit birleşmeleri,
-    kötü başlıklı commitler, belgeleme değişiklikleri vb.
+    Commit günlüğü farklarını değişiklik günlüğü olarak kullanmak kötü bir
+    fikirdir: gürültüyle doludurlar. Merge commit'leri, anlaşılmaz başlıklı
+    commit'ler, belgelendirme değişiklikleri vb.
 
   %p
-    Bir commit yapılmasının sebebi, kodun bir sonraki aşamaya evrilmesidir.
-    Bazı projeler commitleri temizler, bazıları temizlemez.
+    Bir commit'in amacı, kaynak kodun evrimindeki bir adımı belgelemektir.
+    Bazı projeler commit'lerini temizler, bazıları temizlemez.
 
   %p
-    Değişiklik kayıtlarına eklenen bir girdi ise, öneme sahip bir değişikliğin
-    belgelenmesi amaçlıdır. Genelde bir çok commit işlemini kapsar ve son
-    kullanıcıyla iletişimi açık tutar.
+    Bir değişiklik günlüğü girdisinin amacı ise, çoğu zaman birden çok
+    commit'e yayılan önemli farkı belgelemek ve bunu son kullanıcılara
+    açıkça iletmektir.
 
   %h4#ignoring-deprecations
     %a.anchor{ href: "#ignoring-deprecations", aria_hidden: "true" }
-    Rafa kalkanları göz ardı etmek
+    Kullanımdan kaldırmaları görmezden gelmek
 
   %p
-    İnsanlar bir sürümden diğerine yükselttiklerinde, bir şeylerin bozulup
-    bozulmayacağı acı verici derecede açık olmalıdır. Rafa kalkan özelliklerin
-    listelendiği sürüme geçip, bu rafa kaldırılanlara yönelik kendi geliştirmelerini
-    yaparak, en nihayetinde özelliklerin tamamen kaldırıldığı sürüme
-    geçiş yapabilmeliler.
+    İnsanlar bir sürümden diğerine yükselttiğinde, bir şeyin ne zaman
+    bozulacağı acı verici derecede açık olmalıdır. Kullanımdan
+    kaldırılacakları listeleyen bir sürüme yükseltmek, kullanımdan
+    kaldırılacak olanları temizlemek, ardından bunların tamamen kaldırıldığı
+    sürüme yükseltmek mümkün olmalıdır.
 
   %p
-    Eğer hiç bir şey yapmasanız bile, rafa kalkanları, kaldırılanları ve
-    önemli değişiklikleri, değişiklik kayıtlarınızda listeleyin.
+    Başka hiçbir şey yapmasanız bile, kullanımdan kaldırılacakları,
+    kaldırılanları ve geriye dönük uyumsuz değişiklikleri değişiklik
+    günlüğünüzde listeleyin.
 
 
   %h4#confusing-dates
@@ -155,17 +156,20 @@ version: 1.0.0
     Kafa karıştırıcı tarihler
 
   %p
-    A.B.D.'de insanlar ay kısmını önce kullanırken (2 Haziran 2012 için
-    <code>06-02-2012</code>), dünyanın bir çok bölümünde daha robotik bir
-    kullanım <code>2 Haziran 2012</code> söz konusu. <code>2012-06-02</code>
-    biçimi en küçüğünden en büyüğüne tüm biçimlerle çakışmadan kullanılabiliyor
-    ve aynı zamanda bir #{link_to "ISO standardı", data.links.isodate}. Bu sebeple değişiklik
-    kayıtları için önerilen tarih biçimidir.
+    Bölgesel tarih biçimleri dünya genelinde farklılık gösterir ve herkese
+    sezgisel gelen, insan dostu bir tarih biçimi bulmak çoğu zaman zordur.
+    <code>2017-07-17</code> gibi biçimlendirilmiş tarihlerin avantajı, en
+    büyük birimden en küçüğüne doğru sıralanmalarıdır: yıl, ay ve gün. Bu
+    biçim, ay ve gün sayılarının yerini değiştiren bazı bölgesel biçimlerin
+    aksine, diğer tarih biçimleriyle belirsiz bir şekilde çakışmaz. Bu
+    nedenlerle ve bir #{link_to "ISO standardı", data.links.isodate} olduğu
+    için, değişiklik günlüğü girdilerinde önerilen tarih biçimi budur.
 
   %aside
-    Mutlaka dahası da vardır. Benzer durumları toplamam için
-    = link_to "bir çağrı açın", data.links.issue
-    ya da bir çekme isteği gönderin.
+    Dahası da var.
+    = link_to "Bir issue açarak", data.links.issue
+    ya da bir çekme isteği (pull request) göndererek bu kötü uygulamaları
+    toplamama yardım edin.
 
 .frequently-asked-questions
   %h3#frequently-asked-questions
@@ -174,118 +178,122 @@ version: 1.0.0
 
   %h4#standard
     %a.anchor{ href: "#standard", aria_hidden: "true" }
-    Standart bir değişiklik kayıt biçimi var mı?
+    Standart bir değişiklik günlüğü biçimi var mı?
 
   %p
-    Pek sayılmaz. GNU değişiklik kayıtları stil rehberi mevcut ya da
-    iki paragraflık GNU NEWS "rehber" dosyası var. İkisi de uygun
-    değiller ve yetersizler.
+    Pek sayılmaz. #{link_to "GNU değişiklik günlüğü stil rehberi", data.links.gnustyle}
+    ya da #{link_to "iki paragraflık GNU NEWS dosyası", data.links.gnunews}
+    "rehberi" var. İkisi de yetersiz ya da eksik.
 
   %p
-    Bu proje daha iyi
-    = link_to "bir değişiklik kayıtları düzeni", data.links.changelog
-    oluşturmaya çalışıyor. Bunun için de açık kaynaklı topluluklardaki
-    en iyi kullanımları inceleyip, topluyoruz.
+    Bu proje
+    = link_to "daha iyi bir değişiklik günlüğü uzlaşısı", data.links.changelog
+    olmayı amaçlıyor. Açık kaynak topluluğundaki iyi uygulamaları gözlemleyip
+    bir araya getirerek ortaya çıktı.
 
   %p
-    Sağlıklı eleştiriler, tartışmalar ve öneriler, projenin gelişmesi
-    için her zaman
+    Sağlıklı eleştiriler, tartışmalar ve iyileştirme önerileri her zaman
     = link_to "hoş karşılanır.", data.links.issue
 
 
   %h4#filename
     %a.anchor{ href: "#filename", aria_hidden: "true" }
-    Değişiklik kayıtları dosyasının ismi ne olmalı?
+    Değişiklik günlüğü dosyasının adı ne olmalı?
 
   %p
-    İsterseniz <code>CHANGELOG.md</code> olarak isimlendirin. Bazı projeler
+    Adını <code>CHANGELOG.md</code> koyun. Bazı projeler
     <code>HISTORY</code>, <code>NEWS</code> ya da <code>RELEASES</code>
     kullanıyor.
 
   %p
-    Dosya isminin çok da önemli olmadığını düşünebilirsiniz, fakat
-    neden kullanıcılarınızın değişiklikleri takip edebilmesi için
-    onların işlerini zorlaştırasınız ki?
+    Değişiklik günlüğü dosyanızın adının pek önemli olmadığını düşünmek
+    kolay, ama son kullanıcılarınızın önemli değişiklikleri tutarlı bir
+    şekilde bulmasını neden zorlaştırasınız ki?
 
   %h4#github-releases
     %a.anchor{ href: "#github-releases", aria_hidden: "true" }
-    Peki ya GitHub dağıtımları?
+    Peki ya GitHub Releases?
 
   %p
-    Harika bir girişim. #{link_to "Dağıtımlar", data.links.github_releases} içine kendiniz
-    değişiklik kayıtları eklerseniz basit git etiketlerini
-    (örneğin <code>v1.0.0</code>) zengin dağıtım notlarına çevirebilir
-    ya da notlar eklenmiş git etiketlerinden oluşturulabilirsiniz.
+    Harika bir girişim. #{link_to "Releases", data.links.github_releases},
+    yayın notları elle eklenerek basit git etiketlerini (örneğin
+    <code>v1.0.0</code> adlı bir etiketi) zengin yayın notlarına dönüştürmek
+    için kullanılabilir. Açıklamalı (annotated) git etiketlerinin mesajlarını
+    alıp bunları nota da dönüştürebilir.
 
   %p
-    GtHub dağıtımları sadece GitHub içeriğinde görüntülenebilecek,
-    taşınamaz değişiklik kayıtları oluşturur. Biraz emek harcayarak
-    "Değişiklik kayıtları tutun" biçimine uygun hale getirilebilir.
+    GitHub Releases, kullanıcılara yalnızca GitHub bağlamında
+    gösterilebilen, taşınamaz bir değişiklik günlüğü oluşturur. Bunu
+    "Değişiklik günlüğü tutun" biçimine çok benzetmek mümkündür, ama bu
+    genellikle biraz daha fazla uğraş gerektirir.
 
   %p
-    Ayrıca GitHub dağıtımlarının şu anki hali son kullanıcılar tarafından
-    çok kolay bulunabilir değil. Tipik büyük harfli dosyalar
-    (<code>README</code>, <code>CONTRIBUTING</code>, vb.) daha çok göze
-    çarpıyor. Bir başka konu da, mevcut arayüz her dağıtım arasındaki
-    commit kayıtlarına bağlantı vermeye izin vermiyor..
+    GitHub Releases'ın şu anki hâlinin, tipik büyük harfli dosyaların
+    (<code>README</code>, <code>CONTRIBUTING</code> vb.) aksine son
+    kullanıcılar tarafından pek kolay bulunamadığı da söylenebilir. Bir
+    başka küçük sorun da arayüzün şu anda yayınlar arasındaki commit
+    günlüklerine bağlantı sunmamasıdır.
 
   %h4#automatic
     %a.anchor{ href: "#automatic", aria_hidden: "true" }
-    Değişiklik kayıtları otomatik olarak toplanabilir mi?
+    Değişiklik günlükleri otomatik olarak ayrıştırılabilir mi?
 
   %p
-    Zor, çünkü insanlar bir çok farklı biçim ve dosya isimleri
-    kullanıyorlar.
+    Zor, çünkü insanlar birbirinden çok farklı biçimler ve dosya adları
+    kullanıyor.
 
   %p
-    #{link_to "Vandamme", data.links.vandamme}, Gemnasium
-    ekibi tarafından oluşturulmuş bir Ruby Gem'i ve bir çok (ama hepsi
-    değil) açık kaynak projenin değişiklik kayıtlarını okuyabiliyor.
+    #{link_to "Vandamme", data.links.vandamme}, Gemnasium ekibinin
+    oluşturduğu ve açık kaynak projelerin değişiklik günlüklerinin çoğunu
+    (ama hepsini değil) ayrıştırabilen bir Ruby gem'idir.
 
 
   %h4#yanked
     %a.anchor{ href: "#yanked", aria_hidden: "true" }
-    Peki ya geri çekilen dağıtımlar?
+    Peki ya geri çekilen yayınlar?
 
   %p
-    Geri çekilen dağıtımlar, önemli hatalar ya da güvenlik sebepleri nedeniyle
-    yayından geri çekilen sürümlerdir. Genelde bu sürümler değişiklik kayıtlarında
-    görüntülenmezler. Görünmeliler. Tam da şu şekilde görünmeliler:
+    Geri çekilen yayınlar, ciddi bir hata ya da güvenlik sorunu nedeniyle
+    geri çekilmek zorunda kalınan sürümlerdir. Çoğu zaman bu sürümler
+    değişiklik günlüklerinde görünmez bile. Görünmeleri gerekir. Bunları
+    şöyle göstermelisiniz:
 
-  %p <code>## 0.0.5 - 2014-12-13 [GERİ ÇEKİLDİ]</code>
+  %p <code>## [0.0.5] - 2014-12-13 [YANKED]</code>
 
   %p
-    <code>[GERİ ÇEKİLDİ]</code> etiketi belirli bir sebepten büyük harf.
-    İnsanların bunu fark etmeleri çok önemli. Ayrıca köşeli parantezler
-    ile çevrelenmiş olması programatik olarak da ayrıştırılabilmesine
-    olanak sağlıyor.
+    <code>[YANKED]</code> (geri çekildi) etiketi bir nedenle dikkat
+    çekicidir. İnsanların bunu fark etmesi önemlidir. Köşeli parantez içinde
+    olduğu için programla ayrıştırılması da kolaydır.
+
 
   %h4#rewrite
     %a.anchor{ href: "#rewrite", aria_hidden: "true" }
-    Değişiklik kayıtlarınızı tekrar yazmalı mısınız?
+    Değişiklik günlüğü yeniden yazılmalı mı?
 
   %p
-    Tabii ki. Her zaman değişiklik kayıtlarını geliştirmek için iyi sebepler vardır.
-    Düzenli olarak açık kaynaklı projelerde bakım yapılmayan değişiklik kayıtları
-    için çekme istekleri yapıyorum.
+    Elbette. Bir değişiklik günlüğünü iyileştirmek için her zaman iyi
+    nedenler vardır. Bakımı yapılmayan değişiklik günlüklerine sahip açık
+    kaynak projelere eksik sürümleri eklemek için düzenli olarak çekme
+    isteği açıyorum.
 
   %p
-    Ayrıca bir sürümdeki notların arasında önemli bir değişiklikten bahsetmeyi
-    unutmuş olduğunuzu fark edebilirsiniz. Değişiklik kayıtlarınızı bu bilgi ışığında
+    Bir sürümün notlarında geriye dönük uyumsuz bir değişikliği belirtmeyi
+    unuttuğunuzu da fark edebilirsiniz. Bu durumda değişiklik günlüğünüzü
     güncellemeniz gerektiği gün gibi ortada.
+
 
   %h4#contribute
     %a.anchor{ href: "#contribute", aria_hidden: "true" }
     Nasıl katkıda bulunabilirim?
 
   %p
-    Bu belge <strong>doğrunun kendisi</strong> değil; benim ince eleyip
-    sık dokuduğum görüşlerimdir. Beraberinde toparlamış olduğum bilgiler
-    ve örnekler bulunur.
+    Bu belge <strong>doğrunun kendisi</strong> değil; ince eleyip sık
+    dokuduğum görüşlerim ve bunlarla birlikte topladığım bilgiler ve
+    örneklerdir.
 
   %p
-    Burada yapmaya çalıştığım topluluğun ortak bir paydada buluşmasını sağlamak.
-    İnanıyorum ki tartışmanın kendisi de sonucu kadar önemli.
+    Bunun nedeni, topluluğumuzun ortak bir paydada buluşmasını istemem.
+    Tartışmanın da sonuç kadar önemli olduğuna inanıyorum.
 
   %p
     Yani lütfen, <strong>#{link_to "siz de katılın", data.links.repo}</strong>.
@@ -293,7 +301,7 @@ version: 1.0.0
 .press
   %h3 Sohbetler
   %p
-    Geliştiricilerin ve katkıda bulunanların neden değişiklik kayıtlarını
-    dikkate almaları gerekliliğini ve bu projenin arkasındaki motivasyonu
-    anlattığım #{link_to "Değişiklik Kayıtları podcast", data.links.thechangelog}'ini
-    inceleyebilirsiniz.
+    Proje sorumlularının ve katkıda bulunanların değişiklik günlüklerini
+    neden önemsemesi gerektiğini ve bu projenin arkasındaki motivasyonları
+    konuşmak için #{link_to "The Changelog podcast'ine", data.links.thechangelog}
+    konuk oldum.
