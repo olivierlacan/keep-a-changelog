@@ -147,7 +147,11 @@ $languages = {
     href='#{issues_url}'>hjälpa till att översätta det</a>."
   },
   "tr-TR" => {
-    name: "Türkçe"
+    name: "Türkçe",
+    notice: "En son sürüm (#{$last_version}) henüz Türkçe olarak mevcut değil.
+    Şimdilik <a href='/en/'>İngilizcesini okuyabilir</a> ve
+    <a href='#{issues_url}'>çevirisine yardım edebilirsiniz</a>.",
+    new: "Yeni bir sürüm mevcut"
   },
   "uk" => {
     name: "Українська"
