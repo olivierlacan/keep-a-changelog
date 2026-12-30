@@ -50,7 +50,10 @@ jobs:
         run: bin/rake test
 
   axe:
-    runs-on: ubuntu-latest
+    # Pinned on purpose: ubuntu-latest moved to Ubuntu 26.04, which the
+    # Playwright version locked in package-lock.json cannot install Chromium
+    # on. Return to ubuntu-latest once Playwright is updated (#763).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
